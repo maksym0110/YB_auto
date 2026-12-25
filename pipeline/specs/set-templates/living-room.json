@@ -1,0 +1,50 @@
+{
+ "schema": "yb.set-template/1",
+ "description": "sofa and sideboard behind the people, low table in front of the sofa's side, lamp",
+ "note": "at = [right, away, up] in metres from the farthest person, seen from the camera; sizes are common sizes, not measurements",
+ "objects": [
+  {
+   "macro": "upholstered_back",
+   "label": "sofa",
+   "params": {
+    "width": 2.0,
+    "height": 0.8,
+    "depth": 0.85
+   },
+   "at": [
+    0.0,
+    0.8,
+    0
+   ]
+  },
+  {
+   "macro": "sideboard",
+   "label": "sideboard",
+   "params": {
+    "width": 1.4,
+    "depth": 0.4,
+    "height": 0.75
+   },
+   "at": [
+    -2.1,
+    1.1,
+    0
+   ]
+  },
+  {
+   "macro": "lamp",
+   "label": "floor lamp",
+   "params": {
+    "stem_height": 1.35,
+    "shade_bottom": 0.4,
+    "shade_height": 0.3,
+    "base_diameter": 0.28
+   },
+   "at": [
+    1.35,
+    1.0,
+    0
+   ]
+  }
+ ]
+}

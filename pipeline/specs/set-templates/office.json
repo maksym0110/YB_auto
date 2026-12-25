@@ -1,0 +1,68 @@
+{
+ "schema": "yb.set-template/1",
+ "description": "desk with a screen, chair and shelves behind the people",
+ "note": "at = [right, away, up] in metres from the farthest person, seen from the camera; sizes are common sizes, not measurements",
+ "objects": [
+  {
+   "macro": "table",
+   "label": "desk",
+   "params": {
+    "width": 1.4,
+    "depth": 0.7,
+    "height": 0.74
+   },
+   "at": [
+    0.0,
+    1.0,
+    0
+   ]
+  },
+  {
+   "macro": "box",
+   "label": "screen",
+   "params": {
+    "width": 0.55,
+    "depth": 0.05,
+    "height": 0.35
+   },
+   "at": [
+    0.0,
+    1.35,
+    0.8
+   ]
+  },
+  {
+   "macro": "chair_back",
+   "label": "office chair",
+   "params": {
+    "width": 0.5,
+    "rail_height": 0.95
+   },
+   "at": [
+    0.6,
+    0.75,
+    0
+   ]
+  },
+  {
+   "macro": "shelving",
+   "label": "shelves",
+   "params": {
+    "width": 1.0,
+    "depth": 0.3,
+    "boards": [
+     0.3,
+     0.7,
+     1.1,
+     1.5,
+     1.9
+    ]
+   },
+   "at": [
+    -1.4,
+    1.3,
+    0
+   ]
+  }
+ ]
+}

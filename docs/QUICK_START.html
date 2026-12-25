@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><title>YB quick start</title><style>body{font:16px/1.55 'Segoe UI',sans-serif;max-width:900px;margin:32px auto;padding:0 16px;color:#1b1f24}table{border-collapse:collapse;margin:12px 0}td,th{border:1px solid #cfd6dd;padding:6px 10px;text-align:left;vertical-align:top}th{background:#eef2f5}code{background:#eef2f5;padding:1px 4px}h2{margin-top:32px}</style><body>
+<h1>YB quick start: one task ZIP from start to package</h1>
+<p>For the person who runs a task. You need no programming and no JSON files.</p>
+<h2>1. Start</h2>
+<ol>
+<li>Put the client's task ZIP into <code>D:\YB\input\</code>. Do not rename or unpack it.</li>
+<li>Double-click <code>D:\YB\run-task.bat</code> (or drag the ZIP onto it).</li>
+</ol>
+<p>The program unpacks the ZIP, reads the video on the graphics card and measures the camera. After 5 to 7 minutes for a clip of 5 seconds it needs you for the first time, and the page of the task opens in your browser. The whole way takes about 20 minutes of computing time plus your answers.</p>
+<h2>2. Answer the questions</h2>
+<p>Write your name at the top of the page. Your answers are kept with it.</p>
+<table>
+<tr><th>When</th><th>Question</th><th>What to do</th></tr>
+<tr><td>after 5 to 7 minutes</td><td><b>Who is who?</b></td><td>For every coloured box: is it a person of the scene? Give a short name. If you know them, give role, posture and height. Untick photographs, single arms and mistakes. The same person in two shots gets the same name.</td></tr>
+<tr><td>after the first render</td><td><b>Points to look at</b></td><td>Watch the video "source and scene". Then say for every point "Fine as it is" or "Must be repaired".</td></tr>
+<tr><td>after the first render</td><td><b>Does the hand touch?</b></td><td>Say yes only if you can see it, and give the first and last frame.</td></tr>
+<tr><td>after the first render</td><td><b>Is the set good enough?</b></td><td>Accept it, or change it first in the furniture editor on the same page.</td></tr>
+<tr><td>only for a shot of a single picture</td><td><b>Does it match?</b></td><td>The official QC cannot judge one picture. Compare, then approve or reject with a reason.</td></tr>
+<tr><td>at the end</td><td><b>Release this package?</b></td><td>"Release" copies the package into <code>D:\YB\delivery\</code>.</td></tr>
+</table>
+<p>Press <b>Save my answers</b>, then <b>Continue</b>. <b>Continue</b> alone does not save anything. The program does only the steps that your answers change. The same question is not asked again while nothing about it has changed.</p>
+<h2>3. Furniture</h2>
+<p>The program places only what it recognises and can place. Everything else is listed as "seen but not placed". On the page:</p>
+<ul>
+<li><b>Add:</b> choose a kind, give the sizes, press "Pick in the picture", click the two ends of the front edge (or its foot), press "Add it".</li>
+<li><b>Ready group:</b> kitchen, living room, dining, office, bedroom or street around the people of the shot. It is placed around the people, not read from the picture, so move the parts to where the lines fit.</li>
+<li><b>Change, Right, Remove:</b> in the table below the picture. "Right" means you confirm the object.</li>
+</ul>
+<p>Then press <b>Continue</b>. The poses are not solved again.</p>
+<h2>4. Go on after an interruption</h2>
+<p>Double-click <code>D:\YB\resume-task.bat</code>. Finished steps are kept, also after a crash or a power cut. For another task than the last one: <code>resume-task.bat TASK-ID</code>.</p>
+<h2>5. Look at the result</h2>
+<p>Double-click <code>D:\YB\review-task.bat</code>. The page shows every step, the comparison video, serious defects, repairs that were tried, the official QC result and the paths of all files. For another task: <code>review-task.bat TASK-ID</code>.</p>
+<table>
+<tr><th>What</th><th>Where</th></tr>
+<tr><td>Page of the task</td><td><code>D:\YB\workspaces\&lt;task&gt;\review\index.html</code></td></tr>
+<tr><td>Comparison video</td><td><code>D:\YB\workspaces\&lt;task&gt;\review\source-and-scene-*.mp4</code></td></tr>
+<tr><td>Checked candidate (package, videos, QC report)</td><td><code>D:\YB\workspaces\&lt;task&gt;\candidate\&lt;time&gt;\</code></td></tr>
+<tr><td><b>Released package</b></td><td><code>D:\YB\delivery\&lt;task&gt;\&lt;task&gt;.zip</code></td></tr>
+<tr><td>Log</td><td><code>D:\YB\workspaces\&lt;task&gt;\workflow\run.log</code></td></tr>
+</table>
+<p>The program never uploads anything. Uploading the released ZIP to the workbench is your step.</p>
+<h2>6. When a step fails or is blocked</h2>
+<p>Open the page (<code>review-task.bat</code>). It names the step, the cause and what to do. Then continue with <code>resume-task.bat</code>.</p>
+<table>
+<tr><th>The page says</th><th>Meaning</th><th>What to do</th></tr>
+<tr><td><b>failed</b></td><td>a program or file problem</td><td>Repair the cause that is named, then resume.</td></tr>
+<tr><td><b>blocked</b> at "Your review"</td><td>a serious defect, or a point you want repaired</td><td>Change the furniture, or answer "Who is who?" again with posture or height (<code>yb run --reopen cast</code>). Otherwise ask the person who gave you the tool.</td></tr>
+<tr><td><b>blocked</b> at "Official QC"</td><td>the package did not pass</td><td>Nothing is released. The list shows the failed points.</td></tr>
+<tr><td><b>"The graphics card was NOT used"</b></td><td>the slow mode ran</td><td>The result is valid, but the reading takes much longer. Close other programs that use the card.</td></tr>
+</table>
+<h2>7. The same on the command line</h2>
+<p><code>D:\YB\pipeline\yb.cmd run TASK.zip</code>, then <code>run --status</code>, <code>run --review</code>, <code>run --resume</code>. Every command explains itself with <code>--help</code>.</p>
+</body></html>

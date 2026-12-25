@@ -1,0 +1,59 @@
+{
+  "schema": "yb.appearance-profile/1",
+  "name": "reference-s01-eevee",
+  "description": "Character and render appearance for white-model scenes, taken from the passed sample S01 and the colour convention in the packing kit's VLM prompt. Every value names its evidence; none is an official numerical requirement unless its label says Official. See docs/CHARACTER_APPEARANCE_SPEC.md.",
+  "labels": {
+    "official": "documented in the packing kit we hold (code, SKILL.md, QC)",
+    "passed_sample": "observed in the files of the package described as passed (S01)",
+    "comparison_sample": "observed in the approved comparison videos",
+    "assumption": "our provisional choice; to be confirmed"
+  },
+  "roles": {
+    "order": ["protagonist", "second", "third", "fourth"],
+    "colors_srgb": {
+      "protagonist": "#D63E3D",
+      "second": "#2D6BD8",
+      "third": "#2E9D5A",
+      "fourth": "#D9A014"
+    },
+    "evidence": {
+      "convention": "official: kit white-model-script-qc vendor/qc/vlm.py prompt 配色约定：主角红色，第二角色蓝色，其他角色各一色 (red protagonist, blue second, one colour each for the others); not machine-checked",
+      "hex_values": "passed_sample: S01 README colour table (red, blue, green, yellow) and S01 material WM_red #D63E3D; S01 has one character, so blue, green and yellow were never seen rendered",
+      "assignment": "assumption: without a confirmed role, characters are ranked by the number of frames they are visible, ties by root name; a role given by the user replaces it"
+    }
+  },
+  "marker": {
+    "color_srgb": "#FFFFFF",
+    "evidence": "passed_sample: S01 WM_marker #FFFFFF; comparison_sample: white bands in 3 of 3 front views. The band geometry is the model's (基础L2.blend), never changed"
+  },
+  "environment_colors_srgb": {
+    "background": "#B8B8B8",
+    "near_interactive": "#DF872F",
+    "foreground": "#9A6B3B",
+    "far_interactive": "#D4689E",
+    "light_fixture": "#F5F5F5",
+    "special": "#7A4EC2",
+    "evidence": "background, near_interactive: passed_sample (S01 WM_bg, WM_near) and official convention (可交互物件橙色，背景灰色); foreground: passed_sample README table and comparison_sample (brown props in 3 of 4); far_interactive, light_fixture, special: passed_sample README table only (S01's own scene uses grey #959595 for its far object)"
+  },
+  "material": {
+    "roughness": 1.0,
+    "metallic": 0.0,
+    "specular": 0.0,
+    "evidence": "passed_sample: every S01 material is Principled, roughness 1.0, metallic 0, Specular IOR Level 0, no texture"
+  },
+  "render": {
+    "engine": "BLENDER_EEVEE",
+    "taa_render_samples": 32,
+    "use_shadows": true,
+    "use_raytracing": false,
+    "shadow_ray_count": 2,
+    "view_transform": "Standard",
+    "look": "None",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "world": {"color_srgb": "#FFFFFF", "strength": 0.62},
+    "sun": {"energy": 3.0, "color_srgb": "#FFFFFF", "angle_deg": 10.0, "rotation_deg": [52.0, 0.0, -62.0],
+            "use_shadow": true},
+    "evidence": "passed_sample: S01 scene (Eevee 32 samples, shadows, no ray tracing, shadow rays 2, Standard view, exposure 0, gamma 1), world Background white strength 0.62, one sun Key_sun energy 3.0 white angle 10 deg rotation (52, 0, -62) with shadows. The sun rotation is S01's world rotation; S01's camera looks along +Y like the pipeline's default camera. Official: none (the kit renders whatever the scene sets; no engine or light is prescribed)"
+  }
+}

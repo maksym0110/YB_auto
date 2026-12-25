@@ -1,0 +1,156 @@
+# YB white-model pipeline v0.3 configuration.
+#
+# Relative paths are resolved against the folder holding this file (D:\YB\pipeline).
+# Environment variables are expanded: %NAME%, $NAME and ${NAME}.
+# Another file can be used with `yb --config <file>` or the YB_PIPELINE_CONFIG variable.
+
+[paths]
+workspace   = ".."                            # D:\YB
+tasks_dir   = "../tasks"                      # active task + pipeline logs
+archive_dir = "../archive"                     # archived tasks (must be on the same drive as tasks_dir)
+packing_kit = "../_kit/model3d-packing-kit"   # official packing kit, read only
+staging_dir = "../tasks/staging"              # kit pack/QC work folders (outside any .blend folder)
+output_dir  = "../upload"                     # packages that passed QC and are ready for upload
+# log_dir   = "../tasks/logs"                 # default: <tasks_dir>/logs
+kit_archive     = "../model3d-packing-kit.zip"  # pristine kit ZIP: the kit on disk must match it (R7.1)
+character_model = "../基础L2.blend"            # character model (company requirement, since v0.7), hashed into render provenance
+                                              # the old base model (retired; file deleted 2026-12-18): pipeline.character-base.toml
+
+[tools]
+# Verified environment, see docs/ENVIRONMENT.md. Empty = look the program up on PATH.
+# FFmpeg 8.1.2: accepts the QC's -vsync and writes CFR comparison videos (7.1.1 does not; 9.1 rejects -vsync).
+# The kit is always run with these folders first on a process-local PATH; the global FFmpeg 9.1 is not used.
+ffmpeg     = "../_tools/ffmpeg-8.1.2-full_build/bin/ffmpeg.exe"
+ffprobe    = "../_tools/ffmpeg-8.1.2-full_build/bin/ffprobe.exe"
+blender    = "../_tools/blender-5.2.3-windows-x64/blender.exe"
+kit_python = "../.venv/Scripts/python.exe"   # Python 3.12.10 venv: numpy 2.5.5, zstandard 0.23.0
+qc_python  = "../.venv-vision/Scripts/python.exe"  # run_qc.py: kit pins + hash-locked torch/torchvision (env/requirements-vision.lock.txt)
+timeout_s  = 600       # ffmpeg / ffprobe / kit helper calls
+
+[kit]
+# Entry points, relative to [paths] packing_kit.
+make_package_entry = "make_package.py"
+pack_entry         = "white-model-reference-pack/scripts/run.py"
+qc_entry           = "white-model-script-qc/scripts/run_qc.py"
+requirements       = "requirements.txt"     # pins checked by `yb doctor`
+python_series      = "3.12"
+pycache_prefix     = ""                     # empty = <tasks_dir>/.kit-pycache (kit __pycache__ is never read or written)
+
+[blender]
+expected_version = "5.2.3"
+factory_startup  = true
+disable_autoexec = true
+timeout_s        = 1800
+
+[zip]
+max_entries     = 10000
+max_total_bytes = 21474836480   # 20 GiB unpacked
+max_ratio       = 200.0         # refuse entries over 1 MiB that compress better than this (ZIP bombs)
+
+[task]
+id_pattern       = '^[a-z0-9]+(?:_[a-z0-9]+)*-\d+$'
+video_extensions = [".mp4", ".mov", ".mkv", ".avi", ".m4v"]
+source_dir       = "target"
+source_names     = ["original.mp4", "source.mp4", "原片.mp4", "原视频.mp4"]
+excluded_dirs    = ["white_model", "comparison"]
+
+[analyze]
+count_frames      = true   # decode the clip to count frames exactly (ffprobe -count_frames)
+detect_black_bars = true   # run ffmpeg cropdetect over the clip
+
+[extract]
+mode         = "every_n"   # every_n | count | list
+every_n      = 10          # every_n: one frame every N source frames, starting at frame 0
+count        = 12          # count: N frames evenly spaced from the first to the last frame
+format       = "png"       # png | jpg
+width        = 0           # 0 = source width; otherwise scale to this width, keeping aspect
+jpeg_quality = 2           # 1 (best) .. 31, jpg only
+
+[render]
+scene     = ""      # scene to render when the .blend has several; empty = the only scene
+threads   = 0       # 0 = keep the scene's setting
+timeout_s = 7200
+
+[pack]
+timeout_s = 7200
+
+[qc]
+timeout_s             = 7200
+clip_timeout_s        = 3600
+native_timeout_s      = 1200
+require_alignment     = true    # readiness fails unless the person-alignment layer actually ran (R2.7a)
+vision_weights        = "../_models/maskrcnn_resnet50_fpn_v2_coco-73cbd019.pth"   # from the kit's prepare_vision.py
+vision_weights_sha256 = "73cbd0190fcbe3ba339921fbce2c3a0b6bb9126c9a133c85e43a2a8e060a109e"   # verified by the kit's prepare_vision.py, 2026-12-16
+vision_threads        = 4
+save_error_retries    = 2       # run the official QC again (at most this many times) when its rebuild failed with
+                                # Blender's save-rename error "Cannot change old file (file saved with @)"; no other
+                                # result is repeated; every run is kept and listed in readiness.json. 0 = never
+output_root           = "C:/YB_QC_WORK"   # (v0.7 R14, approved by the user 2026-12-22) the official run writes here
+                                # (Blender's save-rename fails on D:, R0 report §7); each run gets a new folder and
+                                # is copied back into the task's staging folder with every file's SHA-256 verified
+
+[build]
+# Scene construction from a scene plan (v0.3, yb build). The spec is measured from [paths] character_model by
+# `yb scene model-spec` and pinned to that file's SHA-256; a build refuses a spec made from another model.
+base_model_spec = "specs/base-model-spec-jichu-l2.json"   # old base model: specs/base-model-spec.json
+character_height_m = 1.70 # figure height the spec is measured at; a plan character may set its own height_m.
+                          # An assumption of this workspace, not a measurement of anyone
+timeout_s       = 1800
+verify_frames   = 6       # frames sampled when a built scene is checked (joints, proportions)
+appearance_profile = ""   # (v0.7 R7) yb appearance: role colours, white bands, flat materials, render profile.
+                          # Empty = specs/appearance-profile-v1.json (values from the passed sample S01; see
+                          # docs/CHARACTER_APPEARANCE_SPEC.md). Applied only by `yb appearance apply`, never implicitly
+
+[benchmark]
+# Reference benchmark (v0.7 R1, yb reconstruct benchmark): how well a figure covers its person, measured as in
+# docs/REFERENCE_BENCHMARKS.md. Our diagnostics, not official QC; no number here or in a report is a threshold.
+half_height         = 540      # a stacked video's halves are measured at their own size, or scaled down to this height
+percent             = 50       # render size of a candidate (percent of the scene resolution)
+sheet_frames        = 6        # frames on the contact sheet
+min_figure_fraction = 0.0008   # smaller figures and persons are ignored (share of the picture)
+reference_context   = ""       # yb.reference-benchmark-context/1 file printed beside results; empty = none
+timeout_s           = 7200
+
+[vision]
+# Video observations (v0.4, yb vision ...): person detection + silhouettes (Mask R-CNN v2, the same weights as the
+# QC alignment layer), 2D pose (Keypoint R-CNN), tracking and camera motion. Runs in the isolated vision venv;
+# no packages are installed for it. Observations are evidence for later stages, not a scene plan.
+python                  = "../.venv-vision/Scripts/python.exe"
+detector_weights        = ""      # empty = [qc] vision_weights / vision_weights_sha256
+pose_weights            = "../_vision_models/keypointrcnn_resnet50_fpn_coco-fc266e95.pth"   # torchvision COCO keypoints, approved download 2026-12-16
+pose_weights_sha256     = "fc266e953d2b302cdcbb9ae66f71f6b0d4649928bf02dc573961e361e4918926"
+python_gpu              = "../.venv-vision-gpu/Scripts/python.exe"   # v0.5.1: torch 2.14.1+cu126 (env/requirements-vision-gpu.lock.txt); used for device cuda/auto
+device                  = "auto"  # cpu | cuda (fails if CUDA cannot run) | auto (cuda, else cpu with the reason recorded). auto since v0.6: CPU/GPU consistency verified
+cuda_oom_retries        = 1       # per-frame retries after emptying the CUDA cache on out-of-memory
+prefetch                = 0       # frames decoded ahead in a thread; measured no gain on t002 (v0.5.1 report)
+precision               = "fp32"  # only fp32 is supported
+threads                 = 8
+every_n                 = 1
+det_min_score           = 0.5
+det_low_score           = 0.3
+pose_min_score          = 0.5
+keypoint_min_score      = 2.0     # raw heatmap logit, not a probability
+mask_threshold          = 0.5
+track_iou_gate          = 0.2
+track_max_gap           = 12
+track_min_hits          = 2
+interpolate_max_gap     = 3
+camera_downscale        = 4
+camera_static_px        = 1.0
+timeout_s               = 14400
+
+[workflow]
+# (v1.0 MVP) yb run: the whole way from a task ZIP to a checked package, see docs/MVP_QUICK_START.md. Folders are relative to this file.
+input_dir           = "../input"        # put task ZIPs here (they are only read)
+workspaces_dir      = "../workspaces"   # one folder per task: state, answers, review page, candidate package
+delivery_dir        = "../delivery"     # released packages, one folder per task; nothing is ever uploaded
+solver_profile      = "v0.8r2"          # chosen from measurements (docs/PIPELINE_v1.0_MVP_REPORT.md); experimental profiles are refused
+stabilize           = "auto-v2"         # smoothing after the solver; "" = none
+inspect_workers     = 6                 # processes of one inspection
+correction_rounds   = 2                 # automatic repairs: rounds over all findings
+correction_attempts = 3                 # attempts per finding
+correction_budget_s = 900               # seconds for all of them together
+correction_trials   = 4                 # uncertain repairs prepared for your decision (0 = none)
+trial_types         = []                # kinds of uncertain repairs you allow without being asked, e.g. ["body_clipping"]
+detect_objects      = true              # propose furniture with the detector that is installed anyway
+review_port         = 0                 # port of the review page on this computer; 0 = any free one

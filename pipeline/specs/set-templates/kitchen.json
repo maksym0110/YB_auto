@@ -1,0 +1,81 @@
+{
+ "schema": "yb.set-template/1",
+ "description": "kitchen counter with stove, wall shelf and refrigerator behind the people",
+ "note": "at = [right, away, up] in metres from the farthest person, seen from the camera; sizes are common sizes, not measurements",
+ "objects": [
+  {
+   "macro": "counter",
+   "label": "kitchen counter",
+   "params": {
+    "width": 1.8,
+    "depth": 0.6,
+    "height": 0.9
+   },
+   "at": [
+    -0.9,
+    0.9,
+    0
+   ]
+  },
+  {
+   "macro": "stove",
+   "label": "stove",
+   "params": {
+    "width": 0.6,
+    "depth": 0.6,
+    "height": 0.9
+   },
+   "at": [
+    0.32,
+    0.9,
+    0
+   ]
+  },
+  {
+   "macro": "counter",
+   "label": "kitchen counter right",
+   "params": {
+    "width": 0.8,
+    "depth": 0.6,
+    "height": 0.9,
+    "doors": 1
+   },
+   "at": [
+    1.04,
+    0.9,
+    0
+   ]
+  },
+  {
+   "macro": "box",
+   "label": "refrigerator",
+   "params": {
+    "width": 0.65,
+    "depth": 0.65,
+    "height": 1.8
+   },
+   "at": [
+    1.8,
+    0.88,
+    0
+   ]
+  },
+  {
+   "macro": "shelving",
+   "label": "wall shelf",
+   "params": {
+    "width": 1.6,
+    "depth": 0.28,
+    "boards": [
+     1.45,
+     1.8
+    ]
+   },
+   "at": [
+    -0.9,
+    1.2,
+    0
+   ]
+  }
+ ]
+}

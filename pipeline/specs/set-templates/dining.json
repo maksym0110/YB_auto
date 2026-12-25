@@ -1,0 +1,49 @@
+{
+ "schema": "yb.set-template/1",
+ "description": "table with two chairs behind the people",
+ "note": "at = [right, away, up] in metres from the farthest person, seen from the camera; sizes are common sizes, not measurements",
+ "objects": [
+  {
+   "macro": "table",
+   "label": "dining table",
+   "params": {
+    "width": 1.4,
+    "depth": 0.8,
+    "height": 0.75
+   },
+   "at": [
+    0.0,
+    1.0,
+    0
+   ]
+  },
+  {
+   "macro": "chair_back",
+   "label": "chair left",
+   "params": {
+    "width": 0.45,
+    "rail_height": 0.9,
+    "seat_side": 1
+   },
+   "at": [
+    -0.35,
+    0.75,
+    0
+   ]
+  },
+  {
+   "macro": "chair_back",
+   "label": "chair right",
+   "params": {
+    "width": 0.45,
+    "rail_height": 0.9,
+    "seat_side": 1
+   },
+   "at": [
+    0.35,
+    0.75,
+    0
+   ]
+  }
+ ]
+}

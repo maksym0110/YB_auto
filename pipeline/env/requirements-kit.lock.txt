@@ -1,0 +1,8 @@
+# Exact packages of the packing-kit venv D:\YB\.venv (CPython 3.12.10, 64-bit, Windows).
+# Satisfies the kit's own pins (_kit\model3d-packing-kit\requirements.txt: numpy>=1.24,<3; zstandard>=0.22,<0.24).
+# Hashes are PyPI's published SHA-256 for the cp312 win_amd64 wheels.
+# Rebuild: D:\YB\.venv\Scripts\python.exe -m pip install --only-binary :all: --require-hashes -r requirements-kit.lock.txt
+numpy==2.5.5 \
+    --hash=sha256:919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30
+zstandard==0.23.0 \
+    --hash=sha256:64585e1dba664dc67c7cdabd56c1e5685233fbb1fc1966cfba2a340ec0dfff7b

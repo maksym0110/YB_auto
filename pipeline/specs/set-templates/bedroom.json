@@ -1,0 +1,51 @@
+{
+ "schema": "yb.set-template/1",
+ "description": "bed with bedside table and lamp behind the people",
+ "note": "at = [right, away, up] in metres from the farthest person, seen from the camera; sizes are common sizes, not measurements",
+ "objects": [
+  {
+   "macro": "box",
+   "label": "bed",
+   "params": {
+    "width": 1.6,
+    "depth": 2.0,
+    "height": 0.5
+   },
+   "at": [
+    0.0,
+    0.8,
+    0
+   ]
+  },
+  {
+   "macro": "sideboard",
+   "label": "bedside table",
+   "params": {
+    "width": 0.45,
+    "depth": 0.4,
+    "height": 0.5,
+    "doors": 1
+   },
+   "at": [
+    1.1,
+    1.9,
+    0
+   ]
+  },
+  {
+   "macro": "lamp",
+   "label": "bedside lamp",
+   "params": {
+    "stem_height": 0.3,
+    "shade_bottom": 0.26,
+    "shade_height": 0.2,
+    "shade_top": 0.16
+   },
+   "at": [
+    1.1,
+    2.1,
+    0.5
+   ]
+  }
+ ]
+}
