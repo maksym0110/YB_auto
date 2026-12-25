@@ -1,0 +1,9 @@
+{
+  "name": "fps_restore.py",
+  "source": "user-supplied fps_restore.py",
+  "sha256": "568114dc354d13e44ddc75dd8a4c197f0e869e130a0cd00795f66be938d4550b",
+  "bytes": 61708,
+  "modified": false,
+  "workflow": "detect with QC; restore a copy once without forced phase or skipped verification; rerun full selected QC; bind final ZIP",
+  "date": "2026-12-01"
+}

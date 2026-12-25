@@ -1,0 +1,7 @@
+{
+  "default": "5.2.3",
+  "runtimes": {
+    "5.2.3": "tools/Blender-5.2.3/Blender.app",
+    "5.3.0": "tools/Blender-5.3.0/Blender.app"
+  }
+}

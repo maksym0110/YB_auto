@@ -1,0 +1,4 @@
+# Optional local masks for official QC 0.9.4; no cloud API.
+torch>=2.3,<3
+torchvision>=0.18,<1
+Pillow>=10,<14

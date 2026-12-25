@@ -1,0 +1,2 @@
+-r scripts/vendor/requirements.txt
+zstandard>=0.22

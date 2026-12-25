@@ -1,0 +1,93 @@
+{
+  "source_archive": "v2b-columnized-qc-pipeline-0.9.4.zip",
+  "archive_sha256": "be0a5ed24b35c7db6b672d4498cf349960f583bebdaec249fe46052fe29dc544",
+  "source_archive_sha256": "be0a5ed24b35c7db6b672d4498cf349960f583bebdaec249fe46052fe29dc544",
+  "archive_label_version": "0.9.4",
+  "internal_qc_version": "0.9.7",
+  "original_qc_version": "0.9.4",
+  "qc_version": "0.9.7",
+  "package_version": "0.1.0",
+  "files": {
+    "qc/__init__.py": "5f2969d40ffa097d4608cc3bcb7811028aabf59936a0ba0b74a78613e2ff0993",
+    "qc/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "qc/actorlink.py": "5d38f9a39f4c27a39ea760376c61796f054d76ab8d26e0a51c250e9007ccdf50",
+    "qc/align.py": "7bfd0e89650745f048d45d29fddcac723007328cc2b022c633e8cb345f6e11d1",
+    "qc/audit.py": "6ce29c9c7930c8572b2e884e03a4ed08e7965e8a126e4d1d81c031f284cf3f55",
+    "qc/blender_masks.py": "513101e390c7b6703618418f350eaa8e79a6726226fa71a6a6163841dfa734e0",
+    "qc/blender_probe.py": "4b7b9c32e498632eb005cf743b05ba98640a281a2835ecf987f6458c734a8bc1",
+    "qc/catalog.py": "0e95b657670bf7fcd982428ecc63acef7f296e805019af8effd017cf91f054b6",
+    "qc/cli.py": "8f21e638bcbc2424bf03f3fb3f35633a637b9788754845eacfadcdda7ac41679",
+    "qc/config.py": "d5cc20ffa85ad9ca39d75129a218af9dbb375fdc2c369df408fc52e8d4dacec0",
+    "qc/effres.py": "416a49c35e06ea63ba10cc47570f070b60216368bb36b48a2f6aad81c539d846",
+    "qc/fcurve.py": "ef0a282fd88790003c1812b9ef8b707300e4366aafb157e23e89b5e17a11b191",
+    "qc/footage.py": "78ebe2cf9d34d839a8a38fd9a19caaa05e94462b2b4a9b7ccb2b7625a22a6f1b",
+    "qc/geom.py": "cd97b33e25853d5312663ac4c0ecef850921aaf24317eece9768666c4e8eb2f6",
+    "qc/manifest.py": "1c9ad438c80fedde4ad5e5ed76b17847b11cf910ad87c8d149249e0c2b1cd204",
+    "qc/package.py": "09aff5bc33488fc50dbfa3a4a8a5585e99bcc484f812273b7d1ba73eb7a39845",
+    "qc/pixel.py": "6c4024931a2bef25a2a7151186eed9ba07f15af93ebefd43496e4554fad9d152",
+    "qc/probe.py": "555bc03c634f4facbed59069bf69be79142e31333e2d9c2c3affe02498f74f45",
+    "qc/scenedoc.py": "ffb129984ee6c7bc1ef77b52130f0c5137365529ffc408bc4424f31f3a0a6901",
+    "qc/score.py": "cd8bcc0b7c0f2239063ca1b1a0f8a7a2b52e6c501b591c69d6918a4b0372e56f",
+    "qc/store.py": "6ffc84eb6b89836ae2712c20aad5825bdd4aeecf8a67a6ff87da7fabd087399d",
+    "qc/vlm.py": "eba9ee863900e5428b8cba5609b0c661fa47da03e17365bf726450d3d709c9c2"
+  },
+  "vendor_modified": true,
+  "runtime_adapter": "Shared QC 0.9.7 derived from supplied 0.9.4; restores upstream original-footage effective-resolution and upscaling gates; retains native skeleton parsing and sampling completeness fixes.",
+  "adapter_sha256": "852e2a666d673a9e3174b0e7a6ec45026a8cff01ecf76bf36a6c5e3747553d8e",
+  "original_files": {
+    "qc/__init__.py": "5f2969d40ffa097d4608cc3bcb7811028aabf59936a0ba0b74a78613e2ff0993",
+    "qc/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "qc/actorlink.py": "5d38f9a39f4c27a39ea760376c61796f054d76ab8d26e0a51c250e9007ccdf50",
+    "qc/align.py": "7bfd0e89650745f048d45d29fddcac723007328cc2b022c633e8cb345f6e11d1",
+    "qc/audit.py": "6ce29c9c7930c8572b2e884e03a4ed08e7965e8a126e4d1d81c031f284cf3f55",
+    "qc/blender_masks.py": "513101e390c7b6703618418f350eaa8e79a6726226fa71a6a6163841dfa734e0",
+    "qc/blender_probe.py": "4b7b9c32e498632eb005cf743b05ba98640a281a2835ecf987f6458c734a8bc1",
+    "qc/catalog.py": "0e95b657670bf7fcd982428ecc63acef7f296e805019af8effd017cf91f054b6",
+    "qc/cli.py": "8f21e638bcbc2424bf03f3fb3f35633a637b9788754845eacfadcdda7ac41679",
+    "qc/config.py": "9ea4aeb043db8453835032b083899084181e6ae1581edea6ef7e8057d98b1831",
+    "qc/effres.py": "416a49c35e06ea63ba10cc47570f070b60216368bb36b48a2f6aad81c539d846",
+    "qc/fcurve.py": "ef0a282fd88790003c1812b9ef8b707300e4366aafb157e23e89b5e17a11b191",
+    "qc/footage.py": "78ebe2cf9d34d839a8a38fd9a19caaa05e94462b2b4a9b7ccb2b7625a22a6f1b",
+    "qc/geom.py": "4a6c38173bd300c0c6e11588abb6e834951dd1b329e80c578f2c41e29417e024",
+    "qc/manifest.py": "1c9ad438c80fedde4ad5e5ed76b17847b11cf910ad87c8d149249e0c2b1cd204",
+    "qc/package.py": "09aff5bc33488fc50dbfa3a4a8a5585e99bcc484f812273b7d1ba73eb7a39845",
+    "qc/pixel.py": "6c4024931a2bef25a2a7151186eed9ba07f15af93ebefd43496e4554fad9d152",
+    "qc/probe.py": "555bc03c634f4facbed59069bf69be79142e31333e2d9c2c3affe02498f74f45",
+    "qc/scenedoc.py": "b681b8e278f5f11294b1b2979b8b4a6e3acdf6791a36a5931f0e6453164c103f",
+    "qc/score.py": "cd8bcc0b7c0f2239063ca1b1a0f8a7a2b52e6c501b591c69d6918a4b0372e56f",
+    "qc/store.py": "6ffc84eb6b89836ae2712c20aad5825bdd4aeecf8a67a6ff87da7fabd087399d",
+    "qc/vlm.py": "eba9ee863900e5428b8cba5609b0c661fa47da03e17365bf726450d3d709c9c2",
+    "requirements.txt": "a83a2a4ed7ab2e022b9b8a83cfa2b8cf52cc243006c597e8b96f90a8365590ac"
+  },
+  "modified_files": {
+    "qc/config.py": {
+      "original_sha256": "9ea4aeb043db8453835032b083899084181e6ae1581edea6ef7e8057d98b1831",
+      "reason": "Version updated for native skeleton compatibility and restored upstream footage policy; numerical thresholds and scoring unchanged."
+    },
+    "qc/scenedoc.py": {
+      "original_sha256": "b681b8e278f5f11294b1b2979b8b4a6e3acdf6791a36a5931f0e6453164c103f",
+      "reason": "Preserve clay pose lists and keyed bones; support verified native bone names and rest parent chains."
+    },
+    "qc/geom.py": {
+      "original_sha256": "4a6c38173bd300c0c6e11588abb6e834951dd1b329e80c578f2c41e29417e024",
+      "reason": "Report per-character measurement coverage; validate sample frame identity, count and finite values; reject failed Blender probe outputs."
+    }
+  },
+  "changes": [
+    {
+      "version": "0.9.5",
+      "date": "2026-12-01",
+      "scope": "Only pixel-periodicity enlargement estimates become informational; other checks and scoring unchanged."
+    },
+    {
+      "version": "0.9.6",
+      "date": "2026-12-03",
+      "scope": "Native skeleton parsing and measured-data completeness compatibility; geometry thresholds, scoring and advisory warning policy unchanged."
+    },
+    {
+      "version": "0.9.7",
+      "date": "2026-12-03",
+      "scope": "User-directed restoration of upstream 0.9.4 effective-resolution/upscaling decisions. effres.py and footage.py match supplied ZIP byte-for-byte; native skeleton compatibility retained."
+    }
+  ]
+}

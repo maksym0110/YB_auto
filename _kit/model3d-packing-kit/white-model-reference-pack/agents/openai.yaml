@@ -1,0 +1,4 @@
+interface:
+  display_name: "白模标准样包打包"
+  short_description: "按样包打包工程与视频，检查文件齐全和 JSON 结构"
+  default_prompt: "使用 $white-model-reference-pack 将我的 Blender 工程和配套视频打成标准交付包，检查文件齐全和 JSON 结构，成功后直接返回 ZIP 文件。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "白模检测脚本自检"
+  short_description: "共享 QC 0.9.7，支持重复帧修复后重新自检及批量处理"
+  default_prompt: "使用 $white-model-script-qc 检查提供的交付包，返回通过、不通过或未完成及原因。"

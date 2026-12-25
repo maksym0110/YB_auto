@@ -1,0 +1,102 @@
+{
+  "schema": "bingzi.reference-package-profile/1",
+  "reference_id": "f_tt3520216_61",
+  "reference_files": {
+    "comparison/comparison.mp4": {
+      "bytes": 17979576,
+      "sha256": "fc5cc2893b70bca0eddfdb6f826a5180b3a2e547efc5881c444a8a2670b5e0f5"
+    },
+    "meta/README.md": {
+      "bytes": 2785,
+      "sha256": "95abf55a2729777591f68ff824ea4c0b2f7a8ca83a8b99b3a37bbaa6b716433e"
+    },
+    "meta/meta.json": {
+      "bytes": 787,
+      "sha256": "89cac73bd98f77c9d2988a98928c2ed86c58686df62f4ec03fa4550da4959b83"
+    },
+    "model_3d/f_tt3520216_61.blend": {
+      "bytes": 4554765,
+      "sha256": "7cc5bdb3fc259a4adfa5c79345364486950e5f23c49a35bedfcfe41475f568e9"
+    },
+    "model_3d/reconstruction/README.md": {
+      "bytes": 2042,
+      "sha256": "a7217667845d018696f50c652a58da08aa22284f34eb670076425d19ab11b12f"
+    },
+    "model_3d/reconstruction/reconstruct.py": {
+      "bytes": 39237,
+      "sha256": "4c6292979805e496a285271c10f0541d4738a380c709cce8ad9c106f776dfbde"
+    },
+    "model_3d/reconstruction/scene.json": {
+      "bytes": 5634706,
+      "sha256": "19fe1133a3dc39386751135e1257dc2fdd78ef7f5b6e5388f3e9f9bca540028c"
+    },
+    "target/original.mp4": {
+      "bytes": 15017831,
+      "sha256": "a0d15cc40a77db4151a55105fb4d8f96b5c57fc5bd5cb40e7710b18d219a3b56"
+    },
+    "white_model/blendervid.mp4": {
+      "bytes": 15063528,
+      "sha256": "34eecca2e04568b02f02c40892ac23c7b0c47c3acc34d95cb80e9e7fcc38ebef"
+    }
+  },
+  "codec_origin_sha256": "4c6292979805e496a285271c10f0541d4738a380c709cce8ad9c106f776dfbde",
+  "observed": {
+    "root_directories": [
+      "comparison",
+      "meta",
+      "model_3d",
+      "target",
+      "white_model"
+    ],
+    "blender_version": "5.2.3",
+    "frames": 144,
+    "frame_start": 1,
+    "frame_end": 144,
+    "fps": 24,
+    "source_resolution": [
+      1920,
+      1080
+    ],
+    "comparison_resolution": [
+      1920,
+      2160
+    ],
+    "characters": 2,
+    "animation": "mesh-part keyed transforms, no armature",
+    "external_dependencies": false
+  },
+  "generalized_contract": {
+    "frame_rate": "follow actual project and source, do not hardcode 24",
+    "resolution": "source and white model equal W x H, comparison W x 2H",
+    "animation": "preserve actual editability; no required rig brand, role names or number",
+    "reconstruction": "JSON and supplied codec reconstruct without the original blend",
+    "metadata": "same sample technical fields, actual values; no new required movie fields"
+  },
+  "codec_changes": [
+    {
+      "scope": "reconstruction runtime",
+      "change": "Versioned exporter, JSON, restorer and structural validator are released as a matching set; directory and metadata contract remain based on the supplied sample."
+    }
+  ],
+  "not_inferred": [
+    "minimum clip length",
+    "required role colors",
+    "required skeleton",
+    "fixed movie metadata",
+    "external QC or visual acceptance pass"
+  ],
+  "codec_policy": "versioned_paired_reconstructor; exact_reference_codec_retained_for_version_1",
+  "packaging_result": "packaged; official QC is a separate workflow",
+  "reconstructor_contract": {
+    "format": "clay-scene-json",
+    "read_versions": [
+      1,
+      2
+    ],
+    "new_export_version": 2,
+    "legacy_source": "scripts/scene_codec.py",
+    "current_bundle": "scripts/codec_bundle.py",
+    "packaging_reconstruction": "not_executed",
+    "official_qc_algorithm": "unchanged"
+  }
+}
