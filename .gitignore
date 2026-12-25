@@ -1,0 +1,44 @@
+# Company material: do not publish without permission (see READ_ME_FIRST.txt)
+/_kit/
+/model3d-packing-kit.zip
+/基础L2.blend
+/pipeline/specs/base-model-*.json
+
+# Bundled programs, model weights and Python packages (several files are over GitHub's 100 MB limit)
+/_tools/
+/_models/
+/_vision_models/
+/setup/wheels/
+/setup/wheels-gpu/
+
+# Made by setup.bat
+/.venv/
+/.venv-vision/
+/.venv-vision-gpu/
+/setup/setup-report.txt
+
+# Task data: client videos, answers, results, logs
+/input/
+/workspaces/
+/delivery/
+/tasks/
+/archive/
+/upload/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Temporary and lock files (requirements-*.lock.txt stay tracked)
+*.tmp
+*.lock
+*.log
+
+# Blender backups
+*.blend[0-9]
+*.blend[0-9][0-9]
+*.blend@
+
+# Windows
+Thumbs.db
+Desktop.ini
