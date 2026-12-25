@@ -1,8 +1,8 @@
 # Company material: do not publish without permission (see READ_ME_FIRST.txt)
 
-/model3d-packing-kit.zip
-/基础L2.blend
-/pipeline/specs/base-model-*.json
+# /model3d-packing-kit.zip
+# /基础L2.blend
+# /pipeline/specs/base-model-*.json
 
 # Bundled programs, model weights and Python packages (several files are over GitHub's 100 MB limit)
 /_tools/

@@ -1,0 +1,1483 @@
+{
+  "schema": "yb.base-model-spec/1",
+  "model": {
+    "path": "D:\\YB\\character-base.blend",
+    "sha256": "263481bc3f17bca0bc3604f25c7f83e6c1d756e58d0277f63c5206a39477333a",
+    "blender_version": "5.2.3 LTS",
+    "scene": "十体块交互操控母版_v003",
+    "file_version": [
+      5,
+      2,
+      45
+    ]
+  },
+  "structure": {
+    "kind": "rigid 10-part block figure (no armature, no character root in the template)",
+    "part_identity": "object custom property puppet_body",
+    "actor_identity": "object custom property WB13_ACTOR",
+    "parts": [
+      "torso",
+      "head",
+      "left_upper_arm",
+      "left_forearm",
+      "right_upper_arm",
+      "right_forearm",
+      "left_thigh",
+      "left_shin",
+      "right_thigh",
+      "right_shin"
+    ],
+    "kinematic_parents": {
+      "head": "torso",
+      "left_upper_arm": "torso",
+      "right_upper_arm": "torso",
+      "left_thigh": "torso",
+      "right_thigh": "torso",
+      "left_forearm": "left_upper_arm",
+      "right_forearm": "right_upper_arm",
+      "left_shin": "left_thigh",
+      "right_shin": "right_thigh"
+    },
+    "axes": {
+      "limb_direction": "+Y (local)",
+      "front": "+Z (local)",
+      "torso_left": "+X (local)"
+    },
+    "rest_pose": "torso: local +Y = root +Z (up), local +Z = root -Y (front); head: identity to torso; limbs: 180 deg about the parent's local Z (hanging down, same front)",
+    "qc_root_pattern": "^P\\d+_root$",
+    "qc_mesh_suffixes": {
+      "torso": "Torso",
+      "head": "Head",
+      "left_upper_arm": "UpperArm_L",
+      "left_forearm": "Forearm_L",
+      "right_upper_arm": "UpperArm_R",
+      "right_forearm": "Forearm_R",
+      "left_thigh": "Thigh_L",
+      "left_shin": "Shin_L",
+      "right_thigh": "Thigh_R",
+      "right_shin": "Shin_R"
+    }
+  },
+  "actors": {
+    "actor01": {
+      "parts": {
+        "torso": {
+          "object": "物理_torso",
+          "mesh": "躯干_固定体块_几何.002",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.216,
+              0.0,
+              -0.117
+            ],
+            "max": [
+              0.216,
+              0.611846,
+              0.117
+            ]
+          },
+          "dimensions": [
+            0.432,
+            0.611846,
+            0.234
+          ],
+          "length_along_y": 0.611846,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_主角色",
+          "material_color": [
+            0.672443,
+            0.043735,
+            0.056128,
+            1.0
+          ],
+          "uv_layers": [
+            "朝向标志坐标"
+          ],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [
+            {
+              "object": "物理_torso_胸前朝向标记",
+              "type": "MESH",
+              "kind": "chest_front",
+              "material": "胸前朝向标记_actor01",
+              "matrix_parent_inverse_identity": true,
+              "location": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "vertices": 4,
+              "local_bbox": {
+                "min": [
+                  -0.09072,
+                  0.370167,
+                  0.1175
+                ],
+                "max": [
+                  0.09072,
+                  0.412996,
+                  0.1175
+                ]
+              },
+              "props": {
+                "HCM_CHEST_FRONT_MARKER": true,
+                "meaning": "V15 original UV rectangle converted to native surface geometry; torso orientation, not gaze",
+                "source_uv_rectangle": "<bpy id property array [4]>"
+              }
+            }
+          ],
+          "props": {
+            "puppet_body": "torso",
+            "WBK_BASE_SCALE": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "WB13_ACTOR": "actor01",
+            "DELIVERY_ROLE_COLOR": "red"
+          },
+          "qc_mesh_suffix": "Torso",
+          "qc_part": "躯干"
+        },
+        "head": {
+          "object": "物理_head",
+          "mesh": "头部_圆头_几何.002",
+          "vertices": 1200,
+          "polygons": 1152,
+          "local_bbox": {
+            "min": [
+              -0.173077,
+              -0.173077,
+              -0.173077
+            ],
+            "max": [
+              0.173077,
+              0.173077,
+              0.173077
+            ]
+          },
+          "dimensions": [
+            0.346154,
+            0.346154,
+            0.346154
+          ],
+          "length_along_y": 0.346154,
+          "pivot": "centre",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_主角色",
+          "material_color": [
+            0.672443,
+            0.043735,
+            0.056128,
+            1.0
+          ],
+          "uv_layers": [
+            "朝向标志坐标"
+          ],
+          "constraints": [
+            {
+              "name": "WB_exact_head_contact",
+              "type": "SHRINKWRAP",
+              "target": "物理_torso"
+            }
+          ],
+          "modifiers": [],
+          "markers": [
+            {
+              "object": "物理_head_头向审阅条",
+              "type": "MESH",
+              "kind": "head_front",
+              "material": "HCM_头向审阅条",
+              "matrix_parent_inverse_identity": true,
+              "location": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "vertices": 34,
+              "local_bbox": {
+                "min": [
+                  -0.086538,
+                  -0.009519,
+                  0.150586
+                ],
+                "max": [
+                  0.086538,
+                  0.009519,
+                  0.173815
+                ]
+              },
+              "props": {
+                "HCM_HEAD_FRONT_MARKER": true,
+                "meaning": "Head orientation only, not eye gaze; +local Z matches V15 head front material"
+              }
+            }
+          ],
+          "props": {
+            "puppet_body": "head",
+            "WBK_BASE_SCALE": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "WB13_ACTOR": "actor01",
+            "DELIVERY_ROLE_COLOR": "red"
+          },
+          "qc_mesh_suffix": "Head",
+          "qc_part": "头"
+        },
+        "left_upper_arm": {
+          "object": "物理_left_upper_arm",
+          "mesh": "右上臂_固定体块_几何.002",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.063,
+              0.004,
+              -0.063
+            ],
+            "max": [
+              0.063,
+              0.311,
+              0.063
+            ]
+          },
+          "dimensions": [
+            0.126,
+            0.307,
+            0.126
+          ],
+          "length_along_y": 0.307,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_主角色",
+          "material_color": [
+            0.672443,
+            0.043735,
+            0.056128,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "left_upper_arm",
+            "WBK_BASE_SCALE": [
+              1.0000001192092896,
+              0.9999998211860657,
+              1.0000001192092896
+            ],
+            "WB13_ACTOR": "actor01",
+            "DELIVERY_ROLE_COLOR": "red"
+          },
+          "qc_mesh_suffix": "UpperArm_L",
+          "qc_part": "左大臂"
+        },
+        "left_forearm": {
+          "object": "物理_left_forearm",
+          "mesh": "右前臂_固定体块_几何.002",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.063,
+              0.004,
+              -0.063
+            ],
+            "max": [
+              0.063,
+              0.311,
+              0.063
+            ]
+          },
+          "dimensions": [
+            0.126,
+            0.307,
+            0.126
+          ],
+          "length_along_y": 0.307,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_主角色",
+          "material_color": [
+            0.672443,
+            0.043735,
+            0.056128,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "left_forearm",
+            "WBK_BASE_SCALE": [
+              1.000000238418579,
+              0.9999998211860657,
+              1.0000001192092896
+            ],
+            "WB13_ACTOR": "actor01",
+            "DELIVERY_ROLE_COLOR": "red"
+          },
+          "qc_mesh_suffix": "Forearm_L",
+          "qc_part": "左小臂"
+        },
+        "right_upper_arm": {
+          "object": "物理_right_upper_arm",
+          "mesh": "左上臂_固定体块_几何.002",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.063,
+              0.004,
+              -0.063
+            ],
+            "max": [
+              0.063,
+              0.311,
+              0.063
+            ]
+          },
+          "dimensions": [
+            0.126,
+            0.307,
+            0.126
+          ],
+          "length_along_y": 0.307,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_主角色",
+          "material_color": [
+            0.672443,
+            0.043735,
+            0.056128,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "right_upper_arm",
+            "WBK_BASE_SCALE": [
+              1.0,
+              0.9999998211860657,
+              1.0000001192092896
+            ],
+            "WB13_ACTOR": "actor01",
+            "DELIVERY_ROLE_COLOR": "red"
+          },
+          "qc_mesh_suffix": "UpperArm_R",
+          "qc_part": "右大臂"
+        },
+        "right_forearm": {
+          "object": "物理_right_forearm",
+          "mesh": "左前臂_固定体块_几何.002",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.063,
+              0.004,
+              -0.063
+            ],
+            "max": [
+              0.063,
+              0.311,
+              0.063
+            ]
+          },
+          "dimensions": [
+            0.126,
+            0.307,
+            0.126
+          ],
+          "length_along_y": 0.307,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_主角色",
+          "material_color": [
+            0.672443,
+            0.043735,
+            0.056128,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "right_forearm",
+            "WBK_BASE_SCALE": [
+              1.0,
+              0.9999998211860657,
+              1.0000001192092896
+            ],
+            "WB13_ACTOR": "actor01",
+            "DELIVERY_ROLE_COLOR": "red"
+          },
+          "qc_mesh_suffix": "Forearm_R",
+          "qc_part": "右小臂"
+        },
+        "left_thigh": {
+          "object": "物理_left_thigh",
+          "mesh": "右大腿_固定体块_几何.002",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.081,
+              0.004,
+              -0.081
+            ],
+            "max": [
+              0.081,
+              0.419,
+              0.081
+            ]
+          },
+          "dimensions": [
+            0.162,
+            0.415,
+            0.162
+          ],
+          "length_along_y": 0.415,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_主角色",
+          "material_color": [
+            0.672443,
+            0.043735,
+            0.056128,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "left_thigh",
+            "WBK_BASE_SCALE": [
+              0.9999998807907104,
+              1.0,
+              1.0
+            ],
+            "WB13_ACTOR": "actor01",
+            "DELIVERY_ROLE_COLOR": "red"
+          },
+          "qc_mesh_suffix": "Thigh_L",
+          "qc_part": "左大腿"
+        },
+        "left_shin": {
+          "object": "物理_left_shin",
+          "mesh": "右小腿_固定体块_几何.002",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.081,
+              0.004,
+              -0.081
+            ],
+            "max": [
+              0.081,
+              0.423,
+              0.081
+            ]
+          },
+          "dimensions": [
+            0.162,
+            0.419,
+            0.162
+          ],
+          "length_along_y": 0.419,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_主角色",
+          "material_color": [
+            0.672443,
+            0.043735,
+            0.056128,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "left_shin",
+            "WBK_BASE_SCALE": [
+              0.9999998211860657,
+              0.9999999403953552,
+              1.0
+            ],
+            "WB13_ACTOR": "actor01",
+            "DELIVERY_ROLE_COLOR": "red"
+          },
+          "qc_mesh_suffix": "Shin_L",
+          "qc_part": "左小腿"
+        },
+        "right_thigh": {
+          "object": "物理_right_thigh",
+          "mesh": "左大腿_固定体块_几何.002",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.081,
+              0.004,
+              -0.081
+            ],
+            "max": [
+              0.081,
+              0.419,
+              0.081
+            ]
+          },
+          "dimensions": [
+            0.162,
+            0.415,
+            0.162
+          ],
+          "length_along_y": 0.415,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_主角色",
+          "material_color": [
+            0.672443,
+            0.043735,
+            0.056128,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "right_thigh",
+            "WBK_BASE_SCALE": [
+              0.9999998807907104,
+              1.0,
+              1.0
+            ],
+            "WB13_ACTOR": "actor01",
+            "DELIVERY_ROLE_COLOR": "red"
+          },
+          "qc_mesh_suffix": "Thigh_R",
+          "qc_part": "右大腿"
+        },
+        "right_shin": {
+          "object": "物理_right_shin",
+          "mesh": "左小腿_固定体块_几何.002",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.081,
+              0.004,
+              -0.081
+            ],
+            "max": [
+              0.081,
+              0.423,
+              0.081
+            ]
+          },
+          "dimensions": [
+            0.162,
+            0.419,
+            0.162
+          ],
+          "length_along_y": 0.419,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_主角色",
+          "material_color": [
+            0.672443,
+            0.043735,
+            0.056128,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "right_shin",
+            "WBK_BASE_SCALE": [
+              0.9999998211860657,
+              0.9999999403953552,
+              1.0
+            ],
+            "WB13_ACTOR": "actor01",
+            "DELIVERY_ROLE_COLOR": "red"
+          },
+          "qc_mesh_suffix": "Shin_R",
+          "qc_part": "右小腿"
+        }
+      },
+      "joints": {
+        "head": {
+          "parent": "torso",
+          "offset_in_parent": [
+            0.0,
+            0.784923,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "left_forearm": {
+          "parent": "left_upper_arm",
+          "offset_in_parent": [
+            0.0,
+            0.315,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "left_shin": {
+          "parent": "left_thigh",
+          "offset_in_parent": [
+            0.0,
+            0.423,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "left_thigh": {
+          "parent": "torso",
+          "offset_in_parent": [
+            0.089908,
+            -0.00346,
+            0.002125
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "left_upper_arm": {
+          "parent": "torso",
+          "offset_in_parent": [
+            0.293,
+            0.595846,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "right_forearm": {
+          "parent": "right_upper_arm",
+          "offset_in_parent": [
+            0.0,
+            0.315,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "right_shin": {
+          "parent": "right_thigh",
+          "offset_in_parent": [
+            0.0,
+            0.423,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "right_thigh": {
+          "parent": "torso",
+          "offset_in_parent": [
+            -0.089908,
+            0.00346,
+            -0.002125
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "right_upper_arm": {
+          "parent": "torso",
+          "offset_in_parent": [
+            -0.293,
+            0.595846,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        }
+      },
+      "frames_sampled": 129,
+      "standing_torso_height": 0.84946,
+      "joints_verified": true
+    },
+    "actor02": {
+      "parts": {
+        "torso": {
+          "object": "actor02__物理_torso",
+          "mesh": "躯干_固定体块_几何.003",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.216,
+              0.0,
+              -0.117
+            ],
+            "max": [
+              0.216,
+              0.611846,
+              0.117
+            ]
+          },
+          "dimensions": [
+            0.432,
+            0.611847,
+            0.234
+          ],
+          "length_along_y": 0.611846,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_第二角色",
+          "material_color": [
+            0.031896,
+            0.152926,
+            0.665387,
+            1.0
+          ],
+          "uv_layers": [
+            "朝向标志坐标"
+          ],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [
+            {
+              "object": "actor02__物理_torso_胸前朝向标记",
+              "type": "MESH",
+              "kind": "chest_front",
+              "material": "胸前朝向标记_actor02",
+              "matrix_parent_inverse_identity": true,
+              "location": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "vertices": 4,
+              "local_bbox": {
+                "min": [
+                  -0.09072,
+                  0.370167,
+                  0.1175
+                ],
+                "max": [
+                  0.09072,
+                  0.412996,
+                  0.1175
+                ]
+              },
+              "props": {
+                "HCM_CHEST_FRONT_MARKER": true,
+                "meaning": "V15 original UV rectangle converted to native surface geometry; torso orientation, not gaze",
+                "source_uv_rectangle": "<bpy id property array [4]>"
+              }
+            }
+          ],
+          "props": {
+            "puppet_body": "torso",
+            "WBK_BASE_SCALE": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "WB13_ACTOR": "actor02",
+            "DELIVERY_ROLE_COLOR": "blue"
+          },
+          "qc_mesh_suffix": "Torso",
+          "qc_part": "躯干"
+        },
+        "head": {
+          "object": "actor02__物理_head",
+          "mesh": "头部_圆头_几何.003",
+          "vertices": 1200,
+          "polygons": 1152,
+          "local_bbox": {
+            "min": [
+              -0.173077,
+              -0.173077,
+              -0.173077
+            ],
+            "max": [
+              0.173077,
+              0.173077,
+              0.173077
+            ]
+          },
+          "dimensions": [
+            0.346154,
+            0.346154,
+            0.346154
+          ],
+          "length_along_y": 0.346154,
+          "pivot": "centre",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_第二角色",
+          "material_color": [
+            0.031896,
+            0.152926,
+            0.665387,
+            1.0
+          ],
+          "uv_layers": [
+            "朝向标志坐标"
+          ],
+          "constraints": [
+            {
+              "name": "WB_exact_head_contact",
+              "type": "SHRINKWRAP",
+              "target": "actor02__物理_torso"
+            }
+          ],
+          "modifiers": [],
+          "markers": [
+            {
+              "object": "actor02__物理_head_头向审阅条",
+              "type": "MESH",
+              "kind": "head_front",
+              "material": "HCM_头向审阅条",
+              "matrix_parent_inverse_identity": true,
+              "location": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "vertices": 34,
+              "local_bbox": {
+                "min": [
+                  -0.086538,
+                  -0.009519,
+                  0.150586
+                ],
+                "max": [
+                  0.086538,
+                  0.009519,
+                  0.173815
+                ]
+              },
+              "props": {
+                "HCM_HEAD_FRONT_MARKER": true,
+                "meaning": "Head orientation only, not eye gaze; +local Z matches V15 head front material"
+              }
+            }
+          ],
+          "props": {
+            "puppet_body": "head",
+            "WBK_BASE_SCALE": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "WB13_ACTOR": "actor02",
+            "DELIVERY_ROLE_COLOR": "blue"
+          },
+          "qc_mesh_suffix": "Head",
+          "qc_part": "头"
+        },
+        "left_upper_arm": {
+          "object": "actor02__物理_left_upper_arm",
+          "mesh": "右上臂_固定体块_几何.003",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.063,
+              0.004,
+              -0.063
+            ],
+            "max": [
+              0.063,
+              0.311,
+              0.063
+            ]
+          },
+          "dimensions": [
+            0.126,
+            0.307,
+            0.126
+          ],
+          "length_along_y": 0.307,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_第二角色",
+          "material_color": [
+            0.031896,
+            0.152926,
+            0.665387,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "left_upper_arm",
+            "WBK_BASE_SCALE": [
+              1.0000001192092896,
+              0.9999998211860657,
+              1.0000001192092896
+            ],
+            "WB13_ACTOR": "actor02",
+            "DELIVERY_ROLE_COLOR": "blue"
+          },
+          "qc_mesh_suffix": "UpperArm_L",
+          "qc_part": "左大臂"
+        },
+        "left_forearm": {
+          "object": "actor02__物理_left_forearm",
+          "mesh": "右前臂_固定体块_几何.003",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.063,
+              0.004,
+              -0.063
+            ],
+            "max": [
+              0.063,
+              0.311,
+              0.063
+            ]
+          },
+          "dimensions": [
+            0.126,
+            0.307,
+            0.126
+          ],
+          "length_along_y": 0.307,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_第二角色",
+          "material_color": [
+            0.031896,
+            0.152926,
+            0.665387,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "left_forearm",
+            "WBK_BASE_SCALE": [
+              1.000000238418579,
+              0.9999998211860657,
+              1.0000001192092896
+            ],
+            "WB13_ACTOR": "actor02",
+            "DELIVERY_ROLE_COLOR": "blue"
+          },
+          "qc_mesh_suffix": "Forearm_L",
+          "qc_part": "左小臂"
+        },
+        "right_upper_arm": {
+          "object": "actor02__物理_right_upper_arm",
+          "mesh": "左上臂_固定体块_几何.003",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.063,
+              0.004,
+              -0.063
+            ],
+            "max": [
+              0.063,
+              0.311,
+              0.063
+            ]
+          },
+          "dimensions": [
+            0.126,
+            0.307,
+            0.126
+          ],
+          "length_along_y": 0.307,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_第二角色",
+          "material_color": [
+            0.031896,
+            0.152926,
+            0.665387,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "right_upper_arm",
+            "WBK_BASE_SCALE": [
+              1.0,
+              0.9999998211860657,
+              1.0000001192092896
+            ],
+            "WB13_ACTOR": "actor02",
+            "DELIVERY_ROLE_COLOR": "blue"
+          },
+          "qc_mesh_suffix": "UpperArm_R",
+          "qc_part": "右大臂"
+        },
+        "right_forearm": {
+          "object": "actor02__物理_right_forearm",
+          "mesh": "左前臂_固定体块_几何.003",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.063,
+              0.004,
+              -0.063
+            ],
+            "max": [
+              0.063,
+              0.311,
+              0.063
+            ]
+          },
+          "dimensions": [
+            0.126,
+            0.307,
+            0.126
+          ],
+          "length_along_y": 0.307,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_第二角色",
+          "material_color": [
+            0.031896,
+            0.152926,
+            0.665387,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "right_forearm",
+            "WBK_BASE_SCALE": [
+              1.0,
+              0.9999998211860657,
+              1.0000001192092896
+            ],
+            "WB13_ACTOR": "actor02",
+            "DELIVERY_ROLE_COLOR": "blue"
+          },
+          "qc_mesh_suffix": "Forearm_R",
+          "qc_part": "右小臂"
+        },
+        "left_thigh": {
+          "object": "actor02__物理_left_thigh",
+          "mesh": "右大腿_固定体块_几何.003",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.081,
+              0.004,
+              -0.081
+            ],
+            "max": [
+              0.081,
+              0.419,
+              0.081
+            ]
+          },
+          "dimensions": [
+            0.162,
+            0.415,
+            0.162
+          ],
+          "length_along_y": 0.415,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_第二角色",
+          "material_color": [
+            0.031896,
+            0.152926,
+            0.665387,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "left_thigh",
+            "WBK_BASE_SCALE": [
+              0.9999998807907104,
+              1.0,
+              1.0
+            ],
+            "WB13_ACTOR": "actor02",
+            "DELIVERY_ROLE_COLOR": "blue"
+          },
+          "qc_mesh_suffix": "Thigh_L",
+          "qc_part": "左大腿"
+        },
+        "left_shin": {
+          "object": "actor02__物理_left_shin",
+          "mesh": "右小腿_固定体块_几何.003",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.081,
+              0.004,
+              -0.081
+            ],
+            "max": [
+              0.081,
+              0.423,
+              0.081
+            ]
+          },
+          "dimensions": [
+            0.162,
+            0.419,
+            0.162
+          ],
+          "length_along_y": 0.419,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_第二角色",
+          "material_color": [
+            0.031896,
+            0.152926,
+            0.665387,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "left_shin",
+            "WBK_BASE_SCALE": [
+              0.9999998211860657,
+              0.9999999403953552,
+              1.0
+            ],
+            "WB13_ACTOR": "actor02",
+            "DELIVERY_ROLE_COLOR": "blue"
+          },
+          "qc_mesh_suffix": "Shin_L",
+          "qc_part": "左小腿"
+        },
+        "right_thigh": {
+          "object": "actor02__物理_right_thigh",
+          "mesh": "左大腿_固定体块_几何.003",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.081,
+              0.004,
+              -0.081
+            ],
+            "max": [
+              0.081,
+              0.419,
+              0.081
+            ]
+          },
+          "dimensions": [
+            0.162,
+            0.415,
+            0.162
+          ],
+          "length_along_y": 0.415,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_第二角色",
+          "material_color": [
+            0.031896,
+            0.152926,
+            0.665387,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "right_thigh",
+            "WBK_BASE_SCALE": [
+              0.9999998807907104,
+              1.0,
+              1.0
+            ],
+            "WB13_ACTOR": "actor02",
+            "DELIVERY_ROLE_COLOR": "blue"
+          },
+          "qc_mesh_suffix": "Thigh_R",
+          "qc_part": "右大腿"
+        },
+        "right_shin": {
+          "object": "actor02__物理_right_shin",
+          "mesh": "左小腿_固定体块_几何.003",
+          "vertices": 56,
+          "polygons": 54,
+          "local_bbox": {
+            "min": [
+              -0.081,
+              0.004,
+              -0.081
+            ],
+            "max": [
+              0.081,
+              0.423,
+              0.081
+            ]
+          },
+          "dimensions": [
+            0.162,
+            0.419,
+            0.162
+          ],
+          "length_along_y": 0.419,
+          "pivot": "proximal joint (local origin), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "语义色_第二角色",
+          "material_color": [
+            0.031896,
+            0.152926,
+            0.665387,
+            1.0
+          ],
+          "uv_layers": [],
+          "constraints": [],
+          "modifiers": [],
+          "markers": [],
+          "props": {
+            "puppet_body": "right_shin",
+            "WBK_BASE_SCALE": [
+              0.9999998211860657,
+              0.9999999403953552,
+              1.0
+            ],
+            "WB13_ACTOR": "actor02",
+            "DELIVERY_ROLE_COLOR": "blue"
+          },
+          "qc_mesh_suffix": "Shin_R",
+          "qc_part": "右小腿"
+        }
+      },
+      "joints": {
+        "head": {
+          "parent": "torso",
+          "offset_in_parent": [
+            0.0,
+            0.784923,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "left_forearm": {
+          "parent": "left_upper_arm",
+          "offset_in_parent": [
+            0.0,
+            0.315,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "left_shin": {
+          "parent": "left_thigh",
+          "offset_in_parent": [
+            0.0,
+            0.423,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "left_thigh": {
+          "parent": "torso",
+          "offset_in_parent": [
+            0.089908,
+            -0.00346,
+            0.002125
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "left_upper_arm": {
+          "parent": "torso",
+          "offset_in_parent": [
+            0.293,
+            0.595846,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "right_forearm": {
+          "parent": "right_upper_arm",
+          "offset_in_parent": [
+            0.0,
+            0.315,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "right_shin": {
+          "parent": "right_thigh",
+          "offset_in_parent": [
+            0.0,
+            0.423,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "right_thigh": {
+          "parent": "torso",
+          "offset_in_parent": [
+            -0.089908,
+            0.00346,
+            -0.002125
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        },
+        "right_upper_arm": {
+          "parent": "torso",
+          "offset_in_parent": [
+            -0.293,
+            0.595846,
+            0.0
+          ],
+          "max_deviation": 1e-06,
+          "samples": 129,
+          "verified": true
+        }
+      },
+      "frames_sampled": 129,
+      "standing_torso_height": 0.84946,
+      "joints_verified": true
+    }
+  },
+  "materials": {
+    "HCM_头向审阅条": {
+      "diffuse_color": [
+        0.48,
+        0.78,
+        0.75,
+        1.0
+      ],
+      "base_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ]
+    },
+    "胸前朝向标记_actor01": {
+      "diffuse_color": [
+        0.597202,
+        1.0,
+        0.896269,
+        1.0
+      ],
+      "base_color": [
+        0.597202,
+        1.0,
+        0.896269,
+        1.0
+      ]
+    },
+    "胸前朝向标记_actor02": {
+      "diffuse_color": [
+        0.597202,
+        1.0,
+        0.896269,
+        1.0
+      ],
+      "base_color": [
+        0.597202,
+        1.0,
+        0.896269,
+        1.0
+      ]
+    },
+    "语义色_主角色": {
+      "diffuse_color": [
+        0.672443,
+        0.043735,
+        0.056128,
+        1.0
+      ],
+      "base_color": [
+        0.672443,
+        0.043735,
+        0.056128,
+        1.0
+      ]
+    },
+    "语义色_第二角色": {
+      "diffuse_color": [
+        0.031896,
+        0.152926,
+        0.665387,
+        1.0
+      ],
+      "base_color": [
+        0.031896,
+        0.152926,
+        0.665387,
+        1.0
+      ]
+    }
+  },
+  "exporter": {
+    "removed_on_build": "object constraints (kit scene_codec.audit rejects them); the head's SHRINKWRAP 'exact head contact' is replaced by exact joint placement",
+    "animation": "template animation is cleared; the builder keys location + rotation_quaternion"
+  },
+  "unverified": {
+    "character_colours": "template materials are used unless the plan defines colours; no official palette was supplied",
+    "markers": "head/chest front markers are copied as in the template; their dimensions and whether the site requires them are not verified",
+    "thigh_offsets": "left/right hip joints are not exactly mirrored in the template (3.5 mm in Y); used as measured"
+  },
+  "spec_sha256": "206fab3c7511cabf0b3f5dbe37635da3b47784590e82278b2de8b6a624051c96"
+}

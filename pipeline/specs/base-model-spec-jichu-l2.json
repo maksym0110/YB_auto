@@ -1,0 +1,1906 @@
+{
+  "schema": "yb.base-model-spec/2",
+  "model": {
+    "path": "D:\\YB\\基础L2.blend",
+    "sha256": "3cba6ecc1c9fb97058667e6c462f76fc76e13f41f7cf21d6f0b2799309620a0e",
+    "blender_version": "5.2.3 LTS",
+    "scene": "Scene",
+    "file_version": [
+      4,
+      5,
+      87
+    ]
+  },
+  "structure": {
+    "template_kind": "armature_skinned",
+    "kind": "armature-skinned 10-part block figure, built as 10 rigid parts (the rig is not built)",
+    "part_identity": "the one deform bone each mesh is bound to (weight 1)",
+    "actor_identity": "one figure in the model; actor01 and actor02 are the same shape with different default colours, so that plans written for the old template stay valid",
+    "parts": [
+      "torso",
+      "head",
+      "left_upper_arm",
+      "left_forearm",
+      "right_upper_arm",
+      "right_forearm",
+      "left_thigh",
+      "left_shin",
+      "right_thigh",
+      "right_shin"
+    ],
+    "kinematic_parents": {
+      "head": "torso",
+      "left_upper_arm": "torso",
+      "right_upper_arm": "torso",
+      "left_thigh": "torso",
+      "right_thigh": "torso",
+      "left_forearm": "left_upper_arm",
+      "right_forearm": "right_upper_arm",
+      "left_shin": "left_thigh",
+      "right_shin": "right_thigh"
+    },
+    "axes": {
+      "limb_direction": "+Y (local)",
+      "front": "+Z (local)",
+      "torso_left": "+X (local)"
+    },
+    "object_frame": "z_along_bone",
+    "object_axes": {
+      "segment": "+Z (object local)",
+      "front": "-Y (object local)",
+      "from_canonical": "object (x, y, z) = canonical (x, -z, y)",
+      "why": "the official QC reads a box part's local Z as its bone direction"
+    },
+    "rest_pose": "torso: local +Y = root +Z (up), local +Z = root -Y (front); head: identity to torso; limbs: 180 deg about the parent's local Z (hanging down, same front). This is the builder's rest pose, not the model's modelled A-pose",
+    "qc_root_pattern": "^P\\d+_root$",
+    "qc_mesh_suffixes": {
+      "torso": "Torso",
+      "head": "Head",
+      "left_upper_arm": "UpperArm_L",
+      "left_forearm": "Forearm_L",
+      "right_upper_arm": "UpperArm_R",
+      "right_forearm": "Forearm_R",
+      "left_thigh": "Thigh_L",
+      "left_shin": "Shin_L",
+      "right_thigh": "Thigh_R",
+      "right_shin": "Shin_R"
+    },
+    "rig": "Rig",
+    "armatures": [
+      "L3_动画控制器",
+      "Rig"
+    ],
+    "texts": [
+      {
+        "name": "l3_controls.py",
+        "is_module": true,
+        "lines": 184
+      },
+      {
+        "name": "使用说明",
+        "is_module": false,
+        "lines": 1
+      }
+    ],
+    "modelled_rest": {
+      "lowest_z": 0.007322,
+      "highest_z": 2.451621,
+      "note": "the model's own rest pose (arms in an A-pose), not the canonical rest pose",
+      "limb_angle_from_hanging_deg": {
+        "left_forearm": 52.736625,
+        "left_shin": 3.615468,
+        "left_thigh": 4.714595,
+        "left_upper_arm": 55.330225,
+        "right_forearm": 52.736632,
+        "right_shin": 3.615468,
+        "right_thigh": 4.714595,
+        "right_upper_arm": 55.330229
+      }
+    }
+  },
+  "height": {
+    "model_figure_height": 2.442472,
+    "reference_height_m": 1.7,
+    "reference_scale": 0.696016167,
+    "basis": "canonical standing pose: lowest shin end on the ground to the top of the head. Every length in this spec is in metres at the reference height; bake_matrix is in model units. A character's height_m scales the figure uniformly"
+  },
+  "actors": {
+    "actor01": {
+      "parts": {
+        "torso": {
+          "object": "Cube",
+          "mesh": "Cube.010",
+          "bone": "Spine",
+          "vertices": 16,
+          "polygons": 10,
+          "local_bbox": {
+            "min": [
+              -0.149527,
+              2e-05,
+              -0.07553
+            ],
+            "max": [
+              0.149527,
+              0.492001,
+              0.07553
+            ]
+          },
+          "dimensions": [
+            0.299054,
+            0.491981,
+            0.15106
+          ],
+          "length_along_y": 0.491981,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质",
+            "材质.001"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": {
+            "kind": "chest_front",
+            "material_slot": 1,
+            "material": "材质.001",
+            "faces": 1,
+            "area": 0.017306,
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "local_bbox": {
+              "min": [
+                -0.104842,
+                0.282601,
+                0.07553
+              ],
+              "max": [
+                0.104842,
+                0.365136,
+                0.07553
+              ]
+            }
+          },
+          "bake_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              -1.321
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Torso",
+          "qc_part": "躯干"
+        },
+        "head": {
+          "object": "Sphere",
+          "mesh": "Sphere.001",
+          "bone": "Head",
+          "vertices": 482,
+          "polygons": 512,
+          "local_bbox": {
+            "min": [
+              -0.128689,
+              -0.145545,
+              -0.128689
+            ],
+            "max": [
+              0.128689,
+              0.145545,
+              0.128689
+            ]
+          },
+          "dimensions": [
+            0.257378,
+            0.29109,
+            0.257378
+          ],
+          "length_along_y": 0.29109,
+          "pivot": "centre of the head mesh",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质",
+            "材质.001"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": {
+            "kind": "head_front",
+            "material_slot": 1,
+            "material": "材质.001",
+            "faces": 12,
+            "area": 0.008545,
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "local_bbox": {
+              "min": [
+                -0.071495,
+                -0.028395,
+                0.104945
+              ],
+              "max": [
+                0.071495,
+                0.028394,
+                0.128689
+              ]
+            }
+          },
+          "bake_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              -2.24251
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              -0.035581
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Head",
+          "qc_part": "头"
+        },
+        "left_upper_arm": {
+          "object": "Cube.005",
+          "mesh": "Cube.015",
+          "bone": "UpperArm.L",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.051759,
+              -0.001238,
+              -0.048828
+            ],
+            "max": [
+              0.048822,
+              0.259361,
+              0.052456
+            ]
+          },
+          "dimensions": [
+            0.100581,
+            0.260599,
+            0.101284
+          ],
+          "length_along_y": 0.260599,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -0.584734,
+              0.0,
+              -0.811225,
+              1.741627
+            ],
+            [
+              0.789183,
+              0.231529,
+              -0.568846,
+              0.92495
+            ],
+            [
+              0.187822,
+              -0.972828,
+              -0.135383,
+              0.22368
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "UpperArm_L",
+          "qc_part": "左大臂"
+        },
+        "left_forearm": {
+          "object": "Cube.006",
+          "mesh": "Cube.016",
+          "bone": "LowerArm.L",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.048791,
+              -0.00633,
+              -0.050288
+            ],
+            "max": [
+              0.051928,
+              0.30006,
+              0.048791
+            ]
+          },
+          "dimensions": [
+            0.100719,
+            0.30639,
+            0.099079
+          ],
+          "length_along_y": 0.30639,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -0.615025,
+              0.0,
+              -0.788507,
+              1.717767
+            ],
+            [
+              0.77627,
+              -0.175498,
+              -0.60548,
+              0.667933
+            ],
+            [
+              -0.138382,
+              -0.98448,
+              0.107936,
+              -0.029916
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Forearm_L",
+          "qc_part": "左小臂"
+        },
+        "right_upper_arm": {
+          "object": "Cube.007",
+          "mesh": "Cube.017",
+          "bone": "UpperArm.R",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.048822,
+              -0.001238,
+              -0.048828
+            ],
+            "max": [
+              0.051759,
+              0.259361,
+              0.052456
+            ]
+          },
+          "dimensions": [
+            0.100581,
+            0.260599,
+            0.101284
+          ],
+          "length_along_y": 0.260599,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -0.584734,
+              0.0,
+              0.811225,
+              -1.741627
+            ],
+            [
+              -0.789183,
+              0.231528,
+              -0.568846,
+              0.92495
+            ],
+            [
+              -0.187822,
+              -0.972828,
+              -0.135383,
+              0.22368
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "UpperArm_R",
+          "qc_part": "右大臂"
+        },
+        "right_forearm": {
+          "object": "Cube.008",
+          "mesh": "Cube.018",
+          "bone": "LowerArm.R",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.051928,
+              -0.00633,
+              -0.050288
+            ],
+            "max": [
+              0.048791,
+              0.30006,
+              0.048791
+            ]
+          },
+          "dimensions": [
+            0.100719,
+            0.30639,
+            0.099079
+          ],
+          "length_along_y": 0.30639,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -0.615025,
+              0.0,
+              0.788508,
+              -1.717767
+            ],
+            [
+              -0.77627,
+              -0.175499,
+              -0.60548,
+              0.667933
+            ],
+            [
+              0.138382,
+              -0.98448,
+              0.107936,
+              -0.029916
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Forearm_R",
+          "qc_part": "右小臂"
+        },
+        "left_thigh": {
+          "object": "Cube.003",
+          "mesh": "Cube.013",
+          "bone": "UpperLeg.L",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.058453,
+              -6.3e-05,
+              -0.058453
+            ],
+            "max": [
+              0.058453,
+              0.443978,
+              0.058928
+            ]
+          },
+          "dimensions": [
+            0.116906,
+            0.444041,
+            0.117381
+          ],
+          "length_along_y": 0.444041,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.113459
+            ],
+            [
+              0.0,
+              -0.082192,
+              -0.996616,
+              1.299063
+            ],
+            [
+              0.0,
+              -0.996616,
+              0.082192,
+              -0.08647
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Thigh_L",
+          "qc_part": "左大腿"
+        },
+        "left_shin": {
+          "object": "Cube.004",
+          "mesh": "Cube.014",
+          "bone": "LowerLeg.L",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.058453,
+              0.003475,
+              -0.058453
+            ],
+            "max": [
+              0.058453,
+              0.452327,
+              0.058481
+            ]
+          },
+          "dimensions": [
+            0.116906,
+            0.448852,
+            0.116934
+          ],
+          "length_along_y": 0.448852,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.113458
+            ],
+            [
+              0.0,
+              0.06306,
+              -0.99801,
+              0.66192
+            ],
+            [
+              0.0,
+              -0.99801,
+              -0.06306,
+              0.009526
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Shin_L",
+          "qc_part": "左小腿"
+        },
+        "right_thigh": {
+          "object": "Cube.001",
+          "mesh": "Cube.011",
+          "bone": "UpperLeg.R",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.058453,
+              -6.3e-05,
+              -0.058453
+            ],
+            "max": [
+              0.058453,
+              0.443978,
+              0.058928
+            ]
+          },
+          "dimensions": [
+            0.116906,
+            0.444041,
+            0.117381
+          ],
+          "length_along_y": 0.444041,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              -0.113458
+            ],
+            [
+              0.0,
+              -0.082192,
+              -0.996616,
+              1.299063
+            ],
+            [
+              0.0,
+              -0.996616,
+              0.082192,
+              -0.08647
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Thigh_R",
+          "qc_part": "右大腿"
+        },
+        "right_shin": {
+          "object": "Cube.002",
+          "mesh": "Cube.012",
+          "bone": "LowerLeg.R",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.058453,
+              0.003475,
+              -0.058453
+            ],
+            "max": [
+              0.058453,
+              0.452327,
+              0.058481
+            ]
+          },
+          "dimensions": [
+            0.116906,
+            0.448852,
+            0.116934
+          ],
+          "length_along_y": 0.448852,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              -0.113458
+            ],
+            [
+              0.0,
+              0.06306,
+              -0.99801,
+              0.66192
+            ],
+            [
+              0.0,
+              -0.99801,
+              -0.06306,
+              0.009526
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Shin_R",
+          "qc_part": "右小腿"
+        }
+      },
+      "joints": {
+        "head": {
+          "parent": "torso",
+          "offset_in_parent": [
+            0.0,
+            0.641386,
+            0.024765
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "left_forearm": {
+          "parent": "left_upper_arm",
+          "offset_in_parent": [
+            0.0,
+            0.253481,
+            0.0
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "left_shin": {
+          "parent": "left_thigh",
+          "offset_in_parent": [
+            0.0,
+            0.447362,
+            0.0
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "left_thigh": {
+          "parent": "torso",
+          "offset_in_parent": [
+            0.078969,
+            -0.013381,
+            -0.014334
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "left_upper_arm": {
+          "parent": "torso",
+          "offset_in_parent": [
+            0.171514,
+            0.451219,
+            -0.002401
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "right_forearm": {
+          "parent": "right_upper_arm",
+          "offset_in_parent": [
+            0.0,
+            0.253481,
+            0.0
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "right_shin": {
+          "parent": "right_thigh",
+          "offset_in_parent": [
+            0.0,
+            0.447362,
+            0.0
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "right_thigh": {
+          "parent": "torso",
+          "offset_in_parent": [
+            -0.078969,
+            -0.013381,
+            -0.014334
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "right_upper_arm": {
+          "parent": "torso",
+          "offset_in_parent": [
+            -0.171514,
+            0.451219,
+            -0.002401
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        }
+      },
+      "frames_sampled": 0,
+      "standing_torso_height": 0.91307,
+      "joints_verified": true
+    },
+    "actor02": {
+      "parts": {
+        "torso": {
+          "object": "Cube",
+          "mesh": "Cube.010",
+          "bone": "Spine",
+          "vertices": 16,
+          "polygons": 10,
+          "local_bbox": {
+            "min": [
+              -0.149527,
+              2e-05,
+              -0.07553
+            ],
+            "max": [
+              0.149527,
+              0.492001,
+              0.07553
+            ]
+          },
+          "dimensions": [
+            0.299054,
+            0.491981,
+            0.15106
+          ],
+          "length_along_y": 0.491981,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质",
+            "材质.001"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": {
+            "kind": "chest_front",
+            "material_slot": 1,
+            "material": "材质.001",
+            "faces": 1,
+            "area": 0.017306,
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "local_bbox": {
+              "min": [
+                -0.104842,
+                0.282601,
+                0.07553
+              ],
+              "max": [
+                0.104842,
+                0.365136,
+                0.07553
+              ]
+            }
+          },
+          "bake_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              -1.321
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Torso",
+          "qc_part": "躯干"
+        },
+        "head": {
+          "object": "Sphere",
+          "mesh": "Sphere.001",
+          "bone": "Head",
+          "vertices": 482,
+          "polygons": 512,
+          "local_bbox": {
+            "min": [
+              -0.128689,
+              -0.145545,
+              -0.128689
+            ],
+            "max": [
+              0.128689,
+              0.145545,
+              0.128689
+            ]
+          },
+          "dimensions": [
+            0.257378,
+            0.29109,
+            0.257378
+          ],
+          "length_along_y": 0.29109,
+          "pivot": "centre of the head mesh",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质",
+            "材质.001"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": {
+            "kind": "head_front",
+            "material_slot": 1,
+            "material": "材质.001",
+            "faces": 12,
+            "area": 0.008545,
+            "normal": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "local_bbox": {
+              "min": [
+                -0.071495,
+                -0.028395,
+                0.104945
+              ],
+              "max": [
+                0.071495,
+                0.028394,
+                0.128689
+              ]
+            }
+          },
+          "bake_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              -2.24251
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              -0.035581
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Head",
+          "qc_part": "头"
+        },
+        "left_upper_arm": {
+          "object": "Cube.005",
+          "mesh": "Cube.015",
+          "bone": "UpperArm.L",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.051759,
+              -0.001238,
+              -0.048828
+            ],
+            "max": [
+              0.048822,
+              0.259361,
+              0.052456
+            ]
+          },
+          "dimensions": [
+            0.100581,
+            0.260599,
+            0.101284
+          ],
+          "length_along_y": 0.260599,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -0.584734,
+              0.0,
+              -0.811225,
+              1.741627
+            ],
+            [
+              0.789183,
+              0.231529,
+              -0.568846,
+              0.92495
+            ],
+            [
+              0.187822,
+              -0.972828,
+              -0.135383,
+              0.22368
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "UpperArm_L",
+          "qc_part": "左大臂"
+        },
+        "left_forearm": {
+          "object": "Cube.006",
+          "mesh": "Cube.016",
+          "bone": "LowerArm.L",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.048791,
+              -0.00633,
+              -0.050288
+            ],
+            "max": [
+              0.051928,
+              0.30006,
+              0.048791
+            ]
+          },
+          "dimensions": [
+            0.100719,
+            0.30639,
+            0.099079
+          ],
+          "length_along_y": 0.30639,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -0.615025,
+              0.0,
+              -0.788507,
+              1.717767
+            ],
+            [
+              0.77627,
+              -0.175498,
+              -0.60548,
+              0.667933
+            ],
+            [
+              -0.138382,
+              -0.98448,
+              0.107936,
+              -0.029916
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Forearm_L",
+          "qc_part": "左小臂"
+        },
+        "right_upper_arm": {
+          "object": "Cube.007",
+          "mesh": "Cube.017",
+          "bone": "UpperArm.R",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.048822,
+              -0.001238,
+              -0.048828
+            ],
+            "max": [
+              0.051759,
+              0.259361,
+              0.052456
+            ]
+          },
+          "dimensions": [
+            0.100581,
+            0.260599,
+            0.101284
+          ],
+          "length_along_y": 0.260599,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -0.584734,
+              0.0,
+              0.811225,
+              -1.741627
+            ],
+            [
+              -0.789183,
+              0.231528,
+              -0.568846,
+              0.92495
+            ],
+            [
+              -0.187822,
+              -0.972828,
+              -0.135383,
+              0.22368
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "UpperArm_R",
+          "qc_part": "右大臂"
+        },
+        "right_forearm": {
+          "object": "Cube.008",
+          "mesh": "Cube.018",
+          "bone": "LowerArm.R",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.051928,
+              -0.00633,
+              -0.050288
+            ],
+            "max": [
+              0.048791,
+              0.30006,
+              0.048791
+            ]
+          },
+          "dimensions": [
+            0.100719,
+            0.30639,
+            0.099079
+          ],
+          "length_along_y": 0.30639,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -0.615025,
+              0.0,
+              0.788508,
+              -1.717767
+            ],
+            [
+              -0.77627,
+              -0.175499,
+              -0.60548,
+              0.667933
+            ],
+            [
+              0.138382,
+              -0.98448,
+              0.107936,
+              -0.029916
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Forearm_R",
+          "qc_part": "右小臂"
+        },
+        "left_thigh": {
+          "object": "Cube.003",
+          "mesh": "Cube.013",
+          "bone": "UpperLeg.L",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.058453,
+              -6.3e-05,
+              -0.058453
+            ],
+            "max": [
+              0.058453,
+              0.443978,
+              0.058928
+            ]
+          },
+          "dimensions": [
+            0.116906,
+            0.444041,
+            0.117381
+          ],
+          "length_along_y": 0.444041,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.113459
+            ],
+            [
+              0.0,
+              -0.082192,
+              -0.996616,
+              1.299063
+            ],
+            [
+              0.0,
+              -0.996616,
+              0.082192,
+              -0.08647
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Thigh_L",
+          "qc_part": "左大腿"
+        },
+        "left_shin": {
+          "object": "Cube.004",
+          "mesh": "Cube.014",
+          "bone": "LowerLeg.L",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.058453,
+              0.003475,
+              -0.058453
+            ],
+            "max": [
+              0.058453,
+              0.452327,
+              0.058481
+            ]
+          },
+          "dimensions": [
+            0.116906,
+            0.448852,
+            0.116934
+          ],
+          "length_along_y": 0.448852,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              0.113458
+            ],
+            [
+              0.0,
+              0.06306,
+              -0.99801,
+              0.66192
+            ],
+            [
+              0.0,
+              -0.99801,
+              -0.06306,
+              0.009526
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Shin_L",
+          "qc_part": "左小腿"
+        },
+        "right_thigh": {
+          "object": "Cube.001",
+          "mesh": "Cube.011",
+          "bone": "UpperLeg.R",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.058453,
+              -6.3e-05,
+              -0.058453
+            ],
+            "max": [
+              0.058453,
+              0.443978,
+              0.058928
+            ]
+          },
+          "dimensions": [
+            0.116906,
+            0.444041,
+            0.117381
+          ],
+          "length_along_y": 0.444041,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              -0.113458
+            ],
+            [
+              0.0,
+              -0.082192,
+              -0.996616,
+              1.299063
+            ],
+            [
+              0.0,
+              -0.996616,
+              0.082192,
+              -0.08647
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Thigh_R",
+          "qc_part": "右大腿"
+        },
+        "right_shin": {
+          "object": "Cube.002",
+          "mesh": "Cube.012",
+          "bone": "LowerLeg.R",
+          "vertices": 8,
+          "polygons": 6,
+          "local_bbox": {
+            "min": [
+              -0.058453,
+              0.003475,
+              -0.058453
+            ],
+            "max": [
+              0.058453,
+              0.452327,
+              0.058481
+            ]
+          },
+          "dimensions": [
+            0.116906,
+            0.448852,
+            0.116934
+          ],
+          "length_along_y": 0.448852,
+          "pivot": "proximal joint (rest bone head), segment along local +Y",
+          "rotation_mode": "QUATERNION",
+          "material": "材质",
+          "material_slots": [
+            "材质"
+          ],
+          "material_color": null,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "constraints": [],
+          "modifiers": [
+            "ARMATURE"
+          ],
+          "markers": [],
+          "marker_faces": null,
+          "bake_matrix": [
+            [
+              -1.0,
+              0.0,
+              0.0,
+              -0.113458
+            ],
+            [
+              0.0,
+              0.06306,
+              -0.99801,
+              0.66192
+            ],
+            [
+              0.0,
+              -0.99801,
+              -0.06306,
+              0.009526
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "props": {},
+          "qc_mesh_suffix": "Shin_R",
+          "qc_part": "右小腿"
+        }
+      },
+      "joints": {
+        "head": {
+          "parent": "torso",
+          "offset_in_parent": [
+            0.0,
+            0.641386,
+            0.024765
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "left_forearm": {
+          "parent": "left_upper_arm",
+          "offset_in_parent": [
+            0.0,
+            0.253481,
+            0.0
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "left_shin": {
+          "parent": "left_thigh",
+          "offset_in_parent": [
+            0.0,
+            0.447362,
+            0.0
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "left_thigh": {
+          "parent": "torso",
+          "offset_in_parent": [
+            0.078969,
+            -0.013381,
+            -0.014334
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "left_upper_arm": {
+          "parent": "torso",
+          "offset_in_parent": [
+            0.171514,
+            0.451219,
+            -0.002401
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "right_forearm": {
+          "parent": "right_upper_arm",
+          "offset_in_parent": [
+            0.0,
+            0.253481,
+            0.0
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "right_shin": {
+          "parent": "right_thigh",
+          "offset_in_parent": [
+            0.0,
+            0.447362,
+            0.0
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "right_thigh": {
+          "parent": "torso",
+          "offset_in_parent": [
+            -0.078969,
+            -0.013381,
+            -0.014334
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        },
+        "right_upper_arm": {
+          "parent": "torso",
+          "offset_in_parent": [
+            -0.171514,
+            0.451219,
+            -0.002401
+          ],
+          "max_deviation": 0.0,
+          "samples": 1,
+          "verified": true,
+          "basis": "rest bone positions; the part is bound to one bone with weight 1, so it is rigid"
+        }
+      },
+      "frames_sampled": 0,
+      "standing_torso_height": 0.91307,
+      "joints_verified": true
+    }
+  },
+  "defaults": {
+    "character_colors": {
+      "actor01": [
+        0.672443,
+        0.048172,
+        0.046665
+      ],
+      "actor02": [
+        0.026241,
+        0.147027,
+        0.686685
+      ]
+    },
+    "character_colors_srgb": {
+      "actor01": "#D63E3D",
+      "actor02": "#2D6BD8"
+    },
+    "marker_color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "marker_color_srgb": "#FFFFFF",
+    "roughness": 1.0,
+    "basis": "colour table of the reference package described as passed; the model's own materials are plain grey"
+  },
+  "materials": {
+    "材质": {
+      "diffuse_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "base_color": [
+        0.000502,
+        0.000296,
+        0.800007,
+        1.0
+      ]
+    },
+    "材质.001": {
+      "diffuse_color": [
+        0.8,
+        0.8,
+        0.8,
+        1.0
+      ],
+      "base_color": [
+        0.004874,
+        0.781563,
+        0.800007,
+        1.0
+      ]
+    }
+  },
+  "exporter": {
+    "removed_on_build": "the armatures, control shapes, helper empties, vertex groups, Armature modifiers and embedded text blocks of the model; only the ten meshes are used",
+    "animation": "the builder keys location + rotation_quaternion of every part on every frame"
+  },
+  "unverified": {
+    "character_colours": "default colours come from the reference sample's table; no official palette was supplied",
+    "markers": "the eye and chest bands are faces of the model (second material slot); whether the site requires them, and in which colour, is not verified",
+    "character_height": "the reference height is this workspace's default, not a measurement of anyone; set height_m per character when the person's height is known",
+    "rig": "the model's control rig is not delivered; whether the site requires it is not verified"
+  },
+  "spec_sha256": "52755fb1779cb50dfdd3b57b68b5325802210e971109e39477e78e5ba09e7ab9"
+}
